@@ -47,14 +47,18 @@ PM is short for physics material. `type` here means the "physics type" and only 
 
 ### PM/collision_group
 
-Substructures: 1 `unsigned_int16` primitive.
-Default: 0x01
+**Substructures:** 1 `unsigned_int16` primitive.
+
+**Default:** 0x01
+
 Collision group of the physics object found in the Blender Game physics properties panel.
 
 ### PM/collision_mask
 
-Substructures: 1 `unsigned_int16` primitive.
-Default: 0xFF
+**Substructures:** 1 `unsigned_int16` primitive.
+
+**Default:** 0xFF
+
 Collision mask of the physics object found in the Blender Game physics properties panel.
 
 ### PM/shape
