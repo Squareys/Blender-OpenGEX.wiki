@@ -6,19 +6,28 @@ Extension (applic = "Blender", type = "PhysicsMaterial")
 	{
 		string {"STATIC"}
 	}
+
+	Extension (applic = "Blender", type = "PM/mass")
+	{
+		float {0.1}
+	}
+
 	Extension (applic = "Blender", type = "PM/collision_group")
 	{
 		unsigned_int16 {65535}
 	}
+
 	Extension (applic = "Blender", type = "PM/collision_mask")
 	{
 		unsigned_int16 {65535}
 	}
+
 	Extension (applic = "Blender", type = "PM/shape")
 	{
 		Extension (applic = "Blender", type = "TriangleMeshShape")
 		{
 			ref {$geometry1}
+
 			Extension (applic = "Blender", type = "PM/margin")
 			{
 				float {0.04}
@@ -32,7 +41,7 @@ Extension (applic = "Blender", type = "PhysicsMaterial")
 
 This extension contains all attributes of a physics object. Only objects will contain this extension structure.
 
-## PM/type
+### PM/type
 
 PM is short for physics material. `type` here means the "physics type" and only contains a string which can be one of: (from the Blender Python API documentation)
 * `NO_COLLISION` No Collision, Disable collision for this object.
@@ -44,6 +53,14 @@ PM is short for physics material. `type` here means the "physics type" and only 
 * `SENSOR` Sensor, Collision Sensor, detects static and dynamic objects but not the other collision sensor objects.
 * `NAVMESH` Navigation Mesh, Navigation mesh.
 * `CHARACTER` Character, Simple kinematic physics appropriate for game characters.
+
+### PM/mass
+
+**Substructures:** 1 `float` primitive.
+
+**Default:** 1.0
+
+Mass of the physics object.
 
 ### PM/collision_group
 
