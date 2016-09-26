@@ -88,5 +88,50 @@ Collision shape of this physics object. Will only exist if the type is neither `
 * `ConvexHullShape` specified by a `ref` to the objects geometry.
 * `TriangleMeshShape` specified by a `ref` to the objects geometry.
 * `CapsuleShape` specified by a float array of size 3 for the half extents.
+* `CompoundShape` see below.
 
 In addition to the above, the individual specific shape will also contain a `PM/margin` extension structure containing exactly one shape primitive which represents the collision margin for the shape.
+
+#### CompoundShape
+
+Compound shapes are specified similar to:
+```
+			Extension (applic = "Blender", type = "CompoundShape")
+			{
+				Extension (applic = "Blender", type = "CompoundChild")
+				{
+					Extension (applic = "Blender", type = "BoxShape")
+					{
+						float[3] {{1.0, 1.0, 1.0}}
+
+						Extension (applic = "Blender", type = "PM/margin")
+						{
+							float {0.0}
+						}
+					}
+				}
+
+				Extension (applic = "Blender", type = "CompoundChild")
+				{
+					float[16]
+					{
+						{1.0, 0.0, 0.0, 0.0,
+						 0.0, 1.0, 0.0, 0.0,
+						 0.0, 0.0, 1.0, 0.0,
+						 0.0, 0.0, 1.0, 1.0}
+					}
+
+					Extension (applic = "Blender", type = "SphereShape")
+					{
+						float {1.0}
+
+						Extension (applic = "Blender", type = "PM/margin")
+						{
+							float {0.0}
+						}
+					}
+				}
+			}
+```
+
+They consist of a set of `"CompoundChild"`, which have a `float[16]` for their relative compound child offset (may be omitted if it is an identity transformation) and a collision shape, see [PM/shape](https://github.com/Squareys/Blender-OpenGEX/wiki/PhysicsMaterial-Extension#pmshape).
